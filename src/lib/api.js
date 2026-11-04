@@ -68,6 +68,7 @@ export const api = {
   },
   data: {
     getSummary: () => apiCall('/summary'),
+    getNodes: () => apiCall('/nodes'),
     getLogs: (skip = 0, limit = 50) => apiCall(`/log?skip=${skip}&limit=${limit}`),
   }
 };

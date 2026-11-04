@@ -1,10 +1,14 @@
 import logging
 import pickle
 import random
+import warnings
 import numpy as np
 from pathlib import Path
 
 logger = logging.getLogger(__name__)
+
+# Suppress scikit-learn version mismatch and feature name warnings
+warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 
 # Output class labels (matching your trained model's classes)
 QUALITY_LABELS = ["BAD", "GOOD", "GREAT", "NEED ATTENTION", "NORMAL"]
@@ -64,10 +68,15 @@ def predict_quality(
         prediction = _model.predict(features)
         probabilities = _model.predict_proba(features)
         
-        predicted_class = int(prediction[0])
+        pred_value = prediction[0]
         confidence = float(np.max(probabilities[0]))
         
-        quality_label = QUALITY_LABELS[predicted_class] if predicted_class < len(QUALITY_LABELS) else "NORMAL"
+        # The model may return a string label directly or an integer index
+        if isinstance(pred_value, str):
+            quality_label = pred_value.upper()
+        else:
+            predicted_class = int(pred_value)
+            quality_label = QUALITY_LABELS[predicted_class] if predicted_class < len(QUALITY_LABELS) else "NORMAL"
         
         logger.info(f"ML Prediction: {quality_label} (confidence: {confidence:.2f}) | "
                      f"Input: temp={temperature}, hum={humidity}, aq={air_quality}, rain={rain_digital}, ph={water_ph}")

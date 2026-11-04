@@ -4,15 +4,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.api.routes import auth, nodes, log, summary
-from app.services.mqtt import start_mqtt_client
+from app.services.dummy import dummy_data_loop
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    loop = asyncio.get_running_loop()
-    mqtt_client = start_mqtt_client(loop)
+    # Start the dummy generator as a background task
+    dummy_task = asyncio.create_task(dummy_data_loop())
+    
     yield
-    mqtt_client.loop_stop()
-    mqtt_client.disconnect()
+    
+    dummy_task.cancel()
 
 app = FastAPI(
     title=settings.PROJECT_NAME,

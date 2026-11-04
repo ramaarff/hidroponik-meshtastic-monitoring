@@ -1,13 +1,14 @@
 from datetime import datetime, timezone
 from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 
 from app.api.deps import SessionDep, CurrentUser
 from app.core.security import get_password_hash, verify_password, create_access_token
 from app.db.models import User
-from app.schemas.user import UserCreate, UserLogin, User as UserSchema, Token
+from app.schemas.user import UserCreate, User as UserSchema, Token
 
 router = APIRouter()
 
@@ -34,14 +35,14 @@ async def register(user_in: UserCreate, session: SessionDep) -> Any:
     return user
 
 @router.post("/login", response_model=Token)
-async def login(user_in: UserLogin, session: SessionDep) -> Any:
+async def login(session: SessionDep, form_data: OAuth2PasswordRequestForm = Depends()) -> Any:
     """
     Authenticate and receive JWT token.
     """
-    result = await session.execute(select(User).where(User.username == user_in.username))
+    result = await session.execute(select(User).where(User.username == form_data.username))
     user = result.scalars().first()
     
-    if not user or not verify_password(user_in.password, user.password_hash):
+    if not user or not verify_password(form_data.password, user.password_hash):
         raise HTTPException(status_code=400, detail="Invalid username or password")
     elif not user.is_active:
         raise HTTPException(status_code=400, detail="Inactive user")

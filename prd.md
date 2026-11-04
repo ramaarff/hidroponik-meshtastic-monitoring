@@ -515,7 +515,7 @@ Web App
 | Broker Host | `mqtt.meshtastic.org` |
 | Port (unencrypted) | `1883` |
 | Port (TLS) | `8883` |
-| Topic | `msh/MY_919/2/json/LongFast/!043a62ec/Telemetry_App` |
+| Topic | `msh/MY_919/2/json/LongFast/!043a62ec` |
 | Authentication | Public broker — no credentials required |
 | QoS Level | 0 (at most once) |
 
@@ -541,7 +541,7 @@ Using `+` in place of the node ID allows the backend to receive telemetry from a
 
 ```
 MQTT Broker (mqtt.meshtastic.org)
-    │ Topic: msh/MY_919/2/json/LongFast/!043a62ec/Telemetry_App
+    │ Topic: msh/MY_919/2/json/LongFast/!043a62ec
     ▼
 MQTT Subscriber (paho-mqtt)
     │

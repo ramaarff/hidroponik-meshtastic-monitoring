@@ -26,7 +26,7 @@ const DashboardLayout = () => {
               <Droplets className="w-6 h-6 text-primary" />
               <span className="font-outfit font-bold text-lg tracking-tight hidden sm:block">AsOne</span>
             </Link>
-            
+
             <div className="hidden md:flex items-center space-x-1 border-l border-white/10 pl-6">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
@@ -34,11 +34,10 @@ const DashboardLayout = () => {
                   <Link
                     key={link.name}
                     to={link.path}
-                    className={`px-3 py-2 rounded-md text-sm font-medium flex items-center gap-2 transition-colors ${
-                      isActive 
-                        ? 'bg-white/10 text-foreground' 
+                    className={`px-3 py-2 rounded-md text-sm font-medium flex items-center gap-2 transition-colors ${isActive
+                        ? 'bg-white/10 text-foreground'
                         : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
-                    }`}
+                      }`}
                   >
                     <link.icon className="w-4 h-4" />
                     {link.name}
@@ -53,12 +52,12 @@ const DashboardLayout = () => {
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               <span className="text-muted-foreground text-xs">MQTT Connected</span>
             </div>
-            
+
             <div className="flex items-center gap-3 pl-4 border-l border-white/10">
               <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-sm">
                 JD
               </div>
-              <span className="text-sm font-medium hidden sm:block">John Doe</span>
+              <span className="text-sm font-medium hidden sm:block">Monitoring</span>
               <Link to="/" className="text-muted-foreground hover:text-red-400 transition-colors p-2" title="Sign out">
                 <LogOut className="w-4 h-4" />
               </Link>
@@ -77,14 +76,14 @@ const DashboardLayout = () => {
         {navLinks.map((link) => {
           const isActive = location.pathname === link.path;
           return (
-             <Link
+            <Link
               key={link.name}
               to={link.path}
               className={`flex flex-col items-center gap-1 p-2 ${isActive ? 'text-primary' : 'text-muted-foreground'}`}
-             >
-               <link.icon className="w-5 h-5" />
-               <span className="text-[10px]">{link.name}</span>
-             </Link>
+            >
+              <link.icon className="w-5 h-5" />
+              <span className="text-[10px]">{link.name}</span>
+            </Link>
           )
         })}
       </div>

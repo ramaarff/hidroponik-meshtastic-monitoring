@@ -13,18 +13,19 @@ const MapPage = () => {
 
   const fetchMapData = async () => {
     try {
-      const data = await api.data.getSummary();
-      if (data && data.latest_reading) {
+      const data = await api.data.getNodes();
+      if (data && data.length > 0) {
+        const nData = data[0];
         setNodeData({
-          id: data.latest_reading.node_id || 'N/A',
-          name: data.latest_reading.node_name || 'Node',
-          lat: data.latest_reading.latitude ?? -2.977668,
-          lng: data.latest_reading.longitude ?? 104.707112,
-          temp: data.latest_reading.temperature ?? '--',
-          airQuality: data.latest_reading.air_quality ?? '--',
-          ph: data.latest_reading.ph ?? '--',
-          rssi: data.latest_reading.rssi ?? '--',
-          quality: data.latest_reading.environment_quality ?? 'Good',
+          id: nData.node_id || 'N/A',
+          name: 'Node',
+          lat: nData.latest_reading?.latitude ?? -2.977668,
+          lng: nData.latest_reading?.longitude ?? 104.707112,
+          temp: nData.latest_reading?.temperature ?? '--',
+          airQuality: nData.latest_reading?.air_quality ?? '--',
+          ph: nData.latest_reading?.water_ph ?? '--',
+          rssi: nData.latest_reading?.rssi ?? '--',
+          quality: nData.latest_reading?.environment_quality ?? 'Good',
         });
       }
     } catch (err) {
@@ -120,7 +121,6 @@ const MapPage = () => {
         ) : (
           <div className="text-sm text-muted-foreground">Loading node data...</div>
         )}
-        </div>
       </div>
 
       {/* Map */}

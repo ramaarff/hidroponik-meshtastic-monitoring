@@ -6,6 +6,7 @@ sqlalchemy[asyncio]
 asyncpg
 alembic
 python-jose[cryptography]
+bcrypt==3.2.2
 passlib[bcrypt]
 paho-mqtt
 lightgbm

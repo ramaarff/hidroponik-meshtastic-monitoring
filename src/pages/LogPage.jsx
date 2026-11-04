@@ -30,8 +30,8 @@ const LogPage = () => {
     try {
       setError('');
       // Fetch up to 100 recent logs
-      const data = await api.data.getLogs(0, 100);
-      setLogs(data);
+      const response = await api.data.getLogs(0, 100);
+      setLogs(response.data || []);
     } catch (err) {
       console.error("Failed to fetch logs:", err);
       setError('Failed to load log data');

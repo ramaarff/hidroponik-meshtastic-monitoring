@@ -51,7 +51,12 @@ async def process_and_save_payload(payload: dict):
     temperature = payload.get("temperature")
     humidity = payload.get("humidity")
     air_quality = payload.get("air_quality")
-    water_ph = payload.get("water_ph")  # May be None — ML service will use dummy
+    water_ph = payload.get("water_ph")
+    
+    if water_ph is None:
+        import random
+        water_ph = round(random.uniform(6.5, 8.0), 2)
+        
     is_raining = payload.get("is_raining")
     
     # Run ML prediction if we have the minimum required sensor data

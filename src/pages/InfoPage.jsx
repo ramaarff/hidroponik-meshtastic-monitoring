@@ -105,7 +105,7 @@ const InfoPage = () => {
           </div>
         </section>
 
-      </div>
+      </div>                            
     </div>
   );
 };
